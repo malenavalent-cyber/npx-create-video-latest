@@ -1,45 +1,45 @@
 import "./index.css";
 import { Composition } from "remotion";
-import { HelloWorld, myCompSchema } from "./HelloWorld";
-import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
-
-// Each <Composition> is an entry in the sidebar!
+import { Presentation, presentationSchema } from "./Talexyus/Presentation";
+import { TOTAL_DURATION } from "./Talexyus/constants";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        // You can take the "id" to render a video:
-        // npx remotion render HelloWorld
-        id="HelloWorld"
-        component={HelloWorld}
-        durationInFrames={150}
+        id="TalexyusPresentation"
+        component={Presentation}
+        durationInFrames={TOTAL_DURATION}
         fps={30}
         width={1920}
         height={1080}
-        // You can override these props for each render:
-        // https://www.remotion.dev/docs/parametrized-rendering
-        schema={myCompSchema}
+        schema={presentationSchema}
         defaultProps={{
-          titleText: "Welcome to Remotion",
-          titleColor: "#000000",
-          logoColor1: "#91EAE4",
-          logoColor2: "#86A8E7",
-        }}
-      />
-
-      {/* Mount any React component to make it show up in the sidebar and work on it individually! */}
-      <Composition
-        id="OnlyLogo"
-        component={Logo}
-        durationInFrames={150}
-        fps={30}
-        width={1920}
-        height={1080}
-        schema={myCompSchema2}
-        defaultProps={{
-          logoColor1: "#91dAE2" as const,
-          logoColor2: "#86A8E7" as const,
+          headline: "Where vision meets velocity.",
+          subline:
+            "Talexyus is the modern platform that turns bold ideas into measurable outcomes — powered by expert talent, intelligent tooling, and relentless craft.",
+          features: [
+            {
+              title: "Expert talent, on demand",
+              description:
+                "Tap into a vetted network of specialists ready to plug into your team and move work forward from day one.",
+              icon: "✨",
+            },
+            {
+              title: "Built for scale",
+              description:
+                "From first sprint to global rollout, our playbooks and platform grow with you — no rebuilds, no bottlenecks.",
+              icon: "⚡",
+            },
+            {
+              title: "Outcomes you can measure",
+              description:
+                "Transparent milestones, real-time dashboards, and honest reporting so you always know exactly where things stand.",
+              icon: "\u{1F4C8}",
+            },
+          ],
+          cta: "Let's build what's next.",
+          url: "talexyus.com",
         }}
       />
     </>
